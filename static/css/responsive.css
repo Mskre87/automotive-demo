@@ -31,7 +31,6 @@
   .showcase-card:first-child { grid-column: span 2; min-height: 470px; }
   .compare-copy { max-width: 650px; }
   .before-after { min-height: 480px; }
-  .compare-after { width: calc(100vw - 34px); }
   .testimonial-grid, .values-grid { grid-template-columns: 1fr; }
   .testimonial-card { min-height: 260px; }
   .faq-intro, .detail-aside, .contact-info { position: static; }
@@ -45,6 +44,7 @@
   .section { padding: 72px 0; }
   .brand-copy small { display: none; }
   .hero-content { padding-top: 132px; }
+  .hero-watermark { top: 92px; width: calc(100% - 28px); text-align: center; font-size: .68rem; letter-spacing: .18em; }
   .hero h1 { font-size: clamp(3.2rem, 17vw, 5.4rem); }
   .hero-lead { font-size: 1rem; }
   .hero-meta { margin-top: 52px; display: grid; grid-template-columns: 1fr 1fr; }
@@ -55,7 +55,6 @@
   .showcase-card:first-child { grid-column: auto; min-height: 410px; }
   .metric-row { grid-template-columns: 1fr; }
   .before-after { min-height: 330px; border-radius: var(--radius); }
-  .compare-after { width: calc(100vw - 28px); }
   .process-list li { grid-template-columns: 55px 1fr; gap: 12px; }
   .cta-panel { padding: 30px; border-radius: var(--radius); }
   .page-hero { padding-top: 150px; }

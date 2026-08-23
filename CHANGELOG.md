@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.3 — Hero y Before/After responsive
+- El watermark del hero pasa de estar incrustado en el SVG a HTML/CSS responsive para evitar recortes.
+- El comparador mantiene ambas imágenes en el mismo encuadre y usa clipping en lugar de redimensionar la capa.
+- La mitad izquierda representa “Antes” y la derecha “Después” de forma coherente con las etiquetas.
+- Se eliminan textos internos de los SVG del comparador para evitar superposiciones visuales.
+
 ## 1.0.1 — Límites del formulario de cotización
 - Límites de caracteres explícitos para nombre, email, teléfono y mensaje.
 - Mensaje limitado a 1.000 caracteres también en validación Django/servidor.

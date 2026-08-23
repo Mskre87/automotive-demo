@@ -8,6 +8,7 @@
     <img src="{% static 'img/hero-car.svg' %}" alt="">
   </div>
   <div class="hero-shade" aria-hidden="true"></div>
+  <span class="hero-watermark" aria-hidden="true">NOIR / AUTOMOTIVE STUDIO</span>
   <div class="container hero-content">
     <span class="hero-kicker reveal">Detailing · Protection · Finish</span>
     <h1 class="reveal">El acabado que tu auto <em>merece.</em></h1>
@@ -99,9 +100,9 @@
       </div>
     </div>
     <div class="before-after reveal" data-compare>
-      <img class="compare-image compare-before" src="{% static 'img/compare-before.svg' %}" alt="Representación de vehículo antes del detailing">
-      <div class="compare-after-wrap" data-compare-after>
-        <img class="compare-image compare-after" src="{% static 'img/compare-after.svg' %}" alt="Representación de vehículo después del detailing">
+      <img class="compare-image compare-after" src="{% static 'img/compare-after.svg' %}" alt="Representación de vehículo después del detailing">
+      <div class="compare-before-wrap" data-compare-before>
+        <img class="compare-image compare-before" src="{% static 'img/compare-before.svg' %}" alt="Representación de vehículo antes del detailing">
       </div>
       <div class="compare-line" data-compare-line><span>↔</span></div>
       <input type="range" min="0" max="100" value="55" aria-label="Comparar antes y después" data-compare-range>

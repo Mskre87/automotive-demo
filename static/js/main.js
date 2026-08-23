@@ -37,13 +37,15 @@ if (reduceMotion || !("IntersectionObserver" in window)) {
 const compare = document.querySelector("[data-compare]");
 if (compare) {
   const range = compare.querySelector("[data-compare-range]");
-  const after = compare.querySelector("[data-compare-after]");
+  const before = compare.querySelector("[data-compare-before]");
   const line = compare.querySelector("[data-compare-line]");
 
   const updateCompare = (value) => {
-    const pct = `${value}%`;
-    after.style.width = pct;
+    const numericValue = Math.min(100, Math.max(0, Number(value)));
+    const pct = `${numericValue}%`;
+    before.style.clipPath = `inset(0 ${100 - numericValue}% 0 0)`;
     line.style.left = pct;
+    range.setAttribute("aria-valuetext", `${Math.round(numericValue)}% antes`);
   };
 
   updateCompare(range.value);
