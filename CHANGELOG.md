@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.4 — Crédito verificable de autoría
+- El footer identifica la demo como diseñada y desarrollada por Dimitri Bachkatov.
+- El nombre enlaza al portafolio oficial `bachkatov.dev` para facilitar la verificación de autoría.
+- Se mantiene explícito que NOIR Automotive Studio es una demo ficticia y no representa un negocio real.
+
 ## 1.0.3 — Hero y Before/After responsive
 - El watermark del hero pasa de estar incrustado en el SVG a HTML/CSS responsive para evitar recortes.
 - El comparador mantiene ambas imágenes en el mismo encuadre y usa clipping en lugar de redimensionar la capa.
