@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: automotive_demo
+          POSTGRES_USER: automotive_demo
+          POSTGRES_PASSWORD: ci-password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U automotive_demo -d automotive_demo"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    env:
+      DJANGO_SECRET_KEY: ci-only-secret-key-that-is-long-and-not-used-in-production-123456
+      DJANGO_ALLOWED_HOSTS: 127.0.0.1,localhost,example.com
+      DJANGO_CSRF_TRUSTED_ORIGINS: https://example.com
+      DATABASE_URL: postgresql://automotive_demo:ci-password@127.0.0.1:5432/automotive_demo
+      DJANGO_SECURE_SSL_REDIRECT: "True"
+      DJANGO_SECURE_HSTS_SECONDS: "31536000"
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: python -m pip install --upgrade pip
+      - run: pip install -r requirements-dev.txt
+      - run: ruff check .
+      - run: python manage.py makemigrations --check --dry-run
+      - run: python manage.py migrate
+      - run: python manage.py check
+      - run: pytest
+      - run: python manage.py check --deploy --settings=config.settings.production

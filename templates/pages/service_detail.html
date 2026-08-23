@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}{{ service.seo_title|default:service.title }} · {% if site %}{{ site.business_name }}{% else %}NOIR{% endif %}{% endblock %}
+{% block meta_description %}{{ service.seo_description|default:service.short_description }}{% endblock %}
+{% block content %}
+<section class="detail-hero"><div class="container detail-hero-grid"><div><a class="back-link" href="{% url 'content:services' %}">← Todos los servicios</a><span class="eyebrow">Servicio</span><h1>{{ service.title }}</h1><p class="detail-lead">{{ service.short_description }}</p>{% if service.price_label %}<span class="price-label large">{{ service.price_label }}</span>{% endif %}</div><div class="detail-art"><span>NOIR / SERVICE</span></div></div></section>
+<section class="section"><div class="container detail-content-grid"><div class="prose premium-prose">{{ service.description|linebreaks }}</div><aside class="detail-aside"><span class="eyebrow">Siguiente paso</span><h3>Evaluemos el estado real del vehículo.</h3><p>La cotización final depende del tamaño, condición y resultado esperado.</p>{% if site and site.whatsapp_url %}<a class="btn primary" href="{{ site.whatsapp_url }}" target="_blank" rel="noopener noreferrer">Cotizar por WhatsApp</a>{% else %}<a class="btn primary" href="{% url 'contact:contact' %}">Consultar</a>{% endif %}</aside></div></section>
+{% endblock %}

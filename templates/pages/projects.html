@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Trabajos · {% if site %}{{ site.business_name }}{% else %}NOIR Automotive Studio{% endif %}{% endblock %}
+{% block meta_description %}Selección de trabajos de detailing, protección y terminación automotriz.{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container"><span class="eyebrow reveal">Portfolio</span><h1 class="reveal">El resultado es nuestra mejor credencial.</h1><p class="reveal">Cada proyecto puede administrarse desde Django y contar su propio proceso, categoría y resultado.</p></div></section>
+<section class="section"><div class="container"><div class="project-grid">{% for project in projects %}<a class="project-tile reveal" href="{{ project.get_absolute_url }}">{% if project.image %}<img src="{{ project.image.url }}" alt="{{ project.title }}">{% else %}<div class="project-art art-{{ forloop.counter }}"><span>NOIR / 0{{ forloop.counter }}</span></div>{% endif %}<div><span>{{ project.category|default:"Detailing" }}</span><h2>{{ project.title }}</h2><p>{{ project.summary }}</p></div></a>{% empty %}<p>No hay trabajos publicados todavía.</p>{% endfor %}</div></div></section>
+{% endblock %}

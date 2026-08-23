@@ -1,0 +1,3 @@
+{% extends "base.html" %}
+{% block title %}Página no encontrada · {% if site %}{{ site.business_name }}{% endif %}{% endblock %}
+{% block content %}<section class="section"><div class="container narrow"><span class="eyebrow">404</span><h1>Página no encontrada</h1><p>La dirección solicitada no existe o fue movida.</p><a class="btn primary" href="{% url 'core:home' %}">Volver al inicio</a></div></section>{% endblock %}

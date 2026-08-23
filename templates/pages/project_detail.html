@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}{{ project.seo_title|default:project.title }} · {% if site %}{{ site.business_name }}{% else %}NOIR{% endif %}{% endblock %}
+{% block meta_description %}{{ project.seo_description|default:project.summary }}{% endblock %}
+{% block content %}
+<section class="project-detail-hero"><div class="container"><a class="back-link" href="{% url 'content:projects' %}">← Todos los trabajos</a>{% if project.category %}<span class="eyebrow">{{ project.category }}</span>{% endif %}<h1>{{ project.title }}</h1><p>{{ project.summary }}</p></div><div class="project-detail-visual">{% if project.image %}<img src="{{ project.image.url }}" alt="{{ project.title }}">{% else %}<div class="project-art art-detail"><span>NOIR / CASE STUDY</span></div>{% endif %}</div></section>
+<section class="section"><div class="container detail-content-grid"><div class="prose premium-prose">{{ project.description|linebreaks }}</div><aside class="detail-aside"><span class="eyebrow">¿Buscas un resultado similar?</span><h3>Cuéntanos qué quieres mejorar o proteger.</h3><a class="btn primary" href="{% url 'contact:contact' %}">Solicitar evaluación</a></aside></div></section>
+{% endblock %}

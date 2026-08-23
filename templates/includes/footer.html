@@ -1,0 +1,29 @@
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <span class="brand-mark" aria-hidden="true">N</span>
+      <div>
+        <strong>{% if site %}{{ site.business_name }}{% else %}NOIR Automotive Studio{% endif %}</strong>
+        <p>{% if site and site.footer_text %}{{ site.footer_text }}{% else %}Detailing, protección y terminación automotriz de estándar premium.{% endif %}</p>
+      </div>
+    </div>
+    <div class="footer-columns">
+      <div>
+        <span class="footer-label">Explorar</span>
+        <a href="{% url 'content:services' %}">Servicios</a>
+        <a href="{% url 'content:projects' %}">Trabajos</a>
+        <a href="{% url 'core:about' %}">Estudio</a>
+      </div>
+      <div>
+        <span class="footer-label">Contacto</span>
+        {% if site and site.instagram %}<a href="{{ site.instagram }}" rel="noopener noreferrer">Instagram</a>{% endif %}
+        {% if site and site.contact_email %}<a href="mailto:{{ site.contact_email }}">{{ site.contact_email }}</a>{% endif %}
+        <a href="{% url 'core:privacy' %}">Privacidad</a>
+      </div>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>Demo ficticia — no representa un negocio real.</span>
+    <span>© {% now "Y" %} NOIR Automotive Studio</span>
+  </div>
+</footer>

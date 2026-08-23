@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Servicios · {% if site %}{{ site.business_name }}{% else %}NOIR Automotive Studio{% endif %}{% endblock %}
+{% block meta_description %}Servicios de detailing, protección y terminación automotriz premium.{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container"><span class="eyebrow reveal">Servicios</span><h1 class="reveal">Cada superficie exige su propio proceso.</h1><p class="reveal">Una oferta clara, administrable y lista para explicar valor antes de hablar de precio.</p></div></section>
+<section class="section"><div class="container"><div class="service-list-large">{% for service in services %}<article class="service-row reveal"><span class="service-index">0{{ forloop.counter }}</span><div><h2><a href="{{ service.get_absolute_url }}">{{ service.title }}</a></h2><p>{{ service.short_description }}</p></div><div class="service-row-meta">{% if service.price_label %}<span>{{ service.price_label }}</span>{% endif %}<a href="{{ service.get_absolute_url }}">Conocer servicio ↗</a></div></article>{% empty %}<p>No hay servicios publicados todavía.</p>{% endfor %}</div></div></section>
+<section class="section cta-section"><div class="container cta-panel"><div><span class="eyebrow">¿No sabes cuál elegir?</span><h2>Partamos por revisar el vehículo.</h2></div><a class="btn primary" href="{% url 'contact:contact' %}">Solicitar evaluación</a></div></section>
+{% endblock %}

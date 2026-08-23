@@ -1,0 +1,71 @@
+@media (max-width: 1050px) {
+  .section { padding: 92px 0; }
+  .compare-layout, .faq-layout, .detail-content-grid, .about-grid, .contact-layout { gap: 48px; }
+  .project-showcase { grid-auto-rows: 360px; }
+  .before-after { min-height: 420px; }
+  .service-row { grid-template-columns: 70px 1fr; }
+  .service-row-meta { grid-column: 2; justify-items: start; grid-auto-flow: column; justify-content: start; }
+}
+@media (max-width: 860px) {
+  .container { width: min(var(--container), calc(100% - 34px)); }
+  .nav-wrap { min-height: 74px; }
+  .nav-toggle { display: block; z-index: 3; }
+  .main-nav { display: none; position: absolute; top: 66px; left: 17px; right: 17px; padding: 18px; border: 1px solid var(--line); border-radius: 20px; background: rgba(13,13,17,.97); box-shadow: var(--shadow); backdrop-filter: blur(20px); flex-direction: column; align-items: stretch; gap: 0; }
+  .main-nav.is-open { display: flex; }
+  .main-nav a { padding: 13px 10px; }
+  .main-nav .nav-cta { margin-top: 8px; text-align: center; }
+  .nav-toggle.is-open > span:nth-child(1) { transform: translateY(5px) rotate(45deg); }
+  .nav-toggle.is-open > span:nth-child(2) { opacity: 0; }
+  .nav-toggle.is-open > span:nth-child(3) { transform: translateY(-5px) rotate(-45deg); }
+  .premium-hero { min-height: 880px; }
+  .hero-content { padding-top: 150px; padding-bottom: 80px; }
+  .hero-meta { gap: 20px; flex-wrap: wrap; }
+  .scroll-cue { display: none; }
+  .trust-track { overflow-x: auto; justify-content: flex-start; scrollbar-width: none; }
+  .trust-track::-webkit-scrollbar { display: none; }
+  .split-heading, .compare-layout, .faq-layout, .detail-hero-grid, .detail-content-grid, .about-grid, .contact-layout, .footer-grid { grid-template-columns: 1fr; }
+  .split-heading { gap: 22px; }
+  .split-heading p { justify-self: start; }
+  .project-showcase { grid-template-columns: 1fr 1fr; grid-auto-rows: 320px; }
+  .showcase-card:nth-child(3n+1) { grid-row: span 1; }
+  .showcase-card:first-child { grid-column: span 2; min-height: 470px; }
+  .compare-copy { max-width: 650px; }
+  .before-after { min-height: 480px; }
+  .compare-after { width: calc(100vw - 34px); }
+  .testimonial-grid, .values-grid { grid-template-columns: 1fr; }
+  .testimonial-card { min-height: 260px; }
+  .faq-intro, .detail-aside, .contact-info { position: static; }
+  .cta-panel { align-items: flex-start; flex-direction: column; min-height: 360px; }
+  .project-grid { grid-template-columns: 1fr; }
+  .project-tile > img, .project-tile > .project-art { height: 500px; }
+  .detail-art { min-height: 440px; }
+}
+@media (max-width: 620px) {
+  .container { width: min(100% - 28px, var(--container)); }
+  .section { padding: 72px 0; }
+  .brand-copy small { display: none; }
+  .hero-content { padding-top: 132px; }
+  .hero h1 { font-size: clamp(3.2rem, 17vw, 5.4rem); }
+  .hero-lead { font-size: 1rem; }
+  .hero-meta { margin-top: 52px; display: grid; grid-template-columns: 1fr 1fr; }
+  .actions .btn { width: 100%; }
+  .service-card { grid-template-columns: 48px 1fr; padding: 28px 0; }
+  .service-card .icon-link { display: none; }
+  .project-showcase { display: grid; grid-template-columns: 1fr; grid-auto-rows: 410px; }
+  .showcase-card:first-child { grid-column: auto; min-height: 410px; }
+  .metric-row { grid-template-columns: 1fr; }
+  .before-after { min-height: 330px; border-radius: var(--radius); }
+  .compare-after { width: calc(100vw - 28px); }
+  .process-list li { grid-template-columns: 55px 1fr; gap: 12px; }
+  .cta-panel { padding: 30px; border-radius: var(--radius); }
+  .page-hero { padding-top: 150px; }
+  .service-row { grid-template-columns: 45px 1fr; padding: 32px 0; }
+  .service-row-meta { grid-auto-flow: row; }
+  .project-tile > img, .project-tile > .project-art { height: 380px; }
+  .detail-hero { padding-top: 145px; }
+  .detail-art { min-height: 330px; }
+  .premium-form { padding: 20px; }
+  .field.two-col { grid-template-columns: 1fr; }
+  .footer-columns { grid-template-columns: 1fr 1fr; }
+  .footer-bottom { flex-direction: column; }
+}
